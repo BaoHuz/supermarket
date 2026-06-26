@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Xóa Khách Hàng')}"></head>
+
+<body class="d-flex">
+    <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+    <div class="main-content w-100">
+        <nav th:replace="~{shared/layout :: header('Xóa Khách Hàng')}"></nav>
+        <nav th:replace="~{shared/layout :: breadcrumb('Xóa Khách Hàng')}"></nav>
+        <div class="page-content fade-in">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="card shadow-lg border-danger">
+                            <div class="card-header bg-danger text-white py-3">
+                                <h4 class="mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Xác Nhận Xóa Khách
+                                    Hàng</h4>
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <h5 class="mb-3">Bạn có chắc chắn muốn xóa?</h5>
+                                <div class="alert alert-light border mb-4">
+                                    <strong class="d-block mb-1 text-muted">Khách hàng:</strong>
+                                    <span class="fs-5 fw-bold" th:text="${kh.tenKH}"></span>
+                                    <div class="text-muted small mt-1" th:text="'Mã KH: ' + ${kh.maKH}"></div>
+                                </div>
+                                <form th:action="@{/customers/delete/{id}(id=${kh.maKH})}" method="post">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="/customers" class="btn btn-light border px-4">Hủy</a>
+                                        <button type="submit" class="btn btn-danger px-4"><i
+                                                class="bi bi-trash-fill me-1"></i> Xóa</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer th:replace="~{shared/layout :: footer}"></footer>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

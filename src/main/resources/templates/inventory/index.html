@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Lịch Sử Nhập Hàng')}">
+</head>
+
+<body class="d-flex flex-column" style="min-height: 100vh; margin: 0;">
+    <div class="d-flex flex-grow-1">
+        <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+        <div class="main-content w-100 d-flex flex-column">
+            <nav th:replace="~{shared/layout :: header('Lịch Sử Nhập Hàng')}"></nav>
+            <nav th:replace="~{shared/layout :: breadcrumb('Lịch Sử Nhập Hàng')}"></nav>
+            <div class="page-content fade-in flex-grow-1">
+            <div class="container-fluid">
+        <div th:if="${message}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i><span th:text="${message}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="card shadow-lg">
+            <div class="card-header d-flex justify-content-between align-items-center bg-white py-3">
+                <h4 class="mb-0 text-primary"><i class="bi bi-clock-history me-2"></i>Lịch Sử Nhập Hàng</h4>
+                <a href="/inventory/create" class="btn btn-primary-custom">
+                    <i class="bi bi-plus-lg me-1"></i> Tạo Phiếu Nhập
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <div class="p-3 border-bottom bg-light">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" id="inventorySearch" placeholder="Tìm kiếm phiếu nhập">
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Mã PN</th>
+                                <th>Ngày Nhập</th>
+                                <th>Nhà Cung Cấp</th>
+                                <th>Nhân Viên Nhập</th>
+                                <th class="text-end pe-4">Tổng Tiền</th>
+                                <th class="text-end pe-4">Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryRows">
+                            <tr th:each="pn : ${phieuNhaps}">
+                                <td class="ps-4 fw-bold text-muted" th:text="'#' + ${pn.maPN}"></td>
+                                <td th:text="${#temporals.format(pn.ngayNhap, 'dd/MM/yyyy HH:mm')}"></td>
+                                <td>
+                                    <span class="badge bg-light text-dark border" th:text="${pn.nhaCungCap}"></span>
+                                </td>
+                                <td th:text="${pn.maNV}"></td>
+                                <td class="text-end fw-bold text-success"
+                                    th:text="${#numbers.formatDecimal(pn.tongTienNhap, 0, 'COMMA', 0, 'POINT')} + ' đ'">
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a th:href="@{/inventory/details/{id}(id=${pn.maPN})}"
+                                        class="btn btn-sm btn-outline-info me-1" title="Chi tiết">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </a>
+                                    <a th:href="@{/inventory/delete/{id}(id=${pn.maPN})}"
+                                        class="btn btn-sm btn-outline-danger" title="Xóa">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-content-between align-items-center p-3 border-top">
+                    <div class="text-muted small">
+                        Trang <span th:text="${currentPage + 1}"></span>/<span th:text="${totalPages > 0 ? totalPages : 1}"></span>
+                    </div>
+                    <nav th:with="pageCount=${totalPages > 0 ? totalPages : 1}">
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                                <a class="page-link" th:href="@{/inventory(page=${0}, size=${size})}">&lt;&lt;</a>
+                            </li>
+                            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                                <a class="page-link" th:href="@{/inventory(page=${currentPage - 1}, size=${size})}">&lt;</a>
+                            </li>
+                            <li class="page-item" th:each="i : ${#numbers.sequence(0, pageCount - 1)}" th:classappend="${i == currentPage} ? 'active'">
+                                <a class="page-link" th:text="${i + 1}" th:href="@{/inventory(page=${i}, size=${size})}"></a>
+                            </li>
+                            <li class="page-item" th:classappend="${currentPage + 1 >= pageCount} ? 'disabled'">
+                                <a class="page-link" th:href="@{/inventory(page=${currentPage + 1}, size=${size})}">&gt;</a>
+                            </li>
+                            <li class="page-item" th:classappend="${currentPage + 1 >= pageCount} ? 'disabled'">
+                                <a class="page-link" th:href="@{/inventory(page=${pageCount - 1}, size=${size})}">&gt;&gt;</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <div class="card shadow-lg mt-4">
+            <div class="card-header bg-white py-3">
+                <h4 class="mb-0 text-primary"><i class="bi bi-diagram-3 me-2"></i>Tổng Hợp Nhà Cung Cấp</h4>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Nhà Cung Cấp</th>
+                                <th>Số Phiếu Nhập</th>
+                                <th class="text-end pe-4">Tổng Tiền Nhập</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="s : ${suppliers}">
+                                <td class="ps-4" th:text="${s[0]}"></td>
+                                <td th:text="${s[1]}"></td>
+                                <td class="text-end pe-4 fw-bold" th:text="${#numbers.formatDecimal(s[2], 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+        <footer th:replace="~{shared/layout :: footer}"></footer>
+    </div>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+    <script>
+        (function(){
+            const input = document.getElementById('inventorySearch');
+            const body = document.getElementById('inventoryRows');
+            if(!input || !body) return;
+            input.addEventListener('input', function(){
+                const q = this.value.toLowerCase();
+                body.querySelectorAll('tr').forEach(function(tr){
+                    const text = tr.innerText.toLowerCase();
+                    tr.style.display = text.includes(q) ? '' : 'none';
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

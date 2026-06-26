@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Chi Tiết Hóa Đơn')}"></head>
+
+<body class="d-flex flex-column" style="min-height: 100vh; margin: 0;">
+    <div class="d-flex flex-grow-1">
+        <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+        <div class="main-content w-100 d-flex flex-column">
+            <nav th:replace="~{shared/layout :: header('Chi Tiết Hóa Đơn')}"></nav>
+            <nav th:replace="~{shared/layout :: breadcrumb('Chi Tiết Hóa Đơn')}"></nav>
+            <div class="page-content fade-in flex-grow-1">
+                <div class="container-fluid">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-white py-3">
+                            <h4 class="mb-0 text-primary"><i class="bi bi-receipt me-2"></i>Hóa Đơn #<span th:text="${invoice.maHD}"></span></h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-3"><strong>Ngày lập:</strong> <span th:text="${#temporals.format(invoice.ngayLap, 'dd/MM/yyyy HH:mm')}"></span></div>
+                                <div class="col-md-3"><strong>Nhân viên:</strong> <span th:text="${invoice.nhanVien != null ? invoice.nhanVien.tenNV : invoice.maNV}"></span></div>
+                                <div class="col-md-3"><strong>Khách hàng:</strong> <span th:text="${invoice.khachHang != null ? invoice.khachHang.tenKH : invoice.maKH}"></span></div>
+                                <div class="col-md-3 text-end"><strong>Tổng tiền:</strong> <span class="fw-bold" th:text="${#numbers.formatDecimal(invoice.tongTien, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span></div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Sản phẩm</th>
+                                            <th class="text-center">Số lượng</th>
+                                            <th class="text-end">Đơn giá</th>
+                                            <th class="text-end">Thành tiền</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="item, s : ${items}">
+                                            <td th:text="${s.count}"></td>
+                                            <td th:text="${item.sanPham != null ? item.sanPham.tenSP : 'Mã SP ' + item.maSP}"></td>
+                                            <td class="text-center" th:text="${item.soLuong}"></td>
+                                            <td class="text-end" th:text="${#numbers.formatDecimal(item.donGia, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                                            <td class="text-end" th:text="${#numbers.formatDecimal(item.thanhTien, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                                        </tr>
+                                        <tr th:if="${#lists.isEmpty(items)}">
+                                            <td colspan="5" class="text-center text-muted">Không có chi tiết</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer th:replace="~{shared/layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

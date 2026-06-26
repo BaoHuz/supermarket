@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Tạo Phiếu Nhập')}">
+</head>
+
+<body class="d-flex">
+    <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+    <div class="main-content w-100">
+        <nav th:replace="~{shared/layout :: header('Tạo Phiếu Nhập')}"></nav>
+        <nav th:replace="~{shared/layout :: breadcrumb('Tạo Phiếu Nhập')}"></nav>
+        <div class="page-content fade-in">
+            <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-white py-3">
+                        <h4 class="mb-0 text-primary"><i class="bi bi-box-arrow-in-down me-2"></i>Tạo Phiếu Nhập Hàng
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="@{/inventory/save}" th:object="${phieuNhapDto}" method="post" id="importForm">
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Nhà Cung Cấp <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" th:field="*{nhaCungCap}" required
+                                        placeholder="Nhập tên nhà cung cấp">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Ngày Nhập</label>
+                                    <input type="text" class="form-control bg-light" value="Hiện tại (Tự động)"
+                                        readonly>
+                                </div>
+                            </div>
+
+                            <hr>
+                            <h5 class="mb-3 text-secondary">Chi Tiết Hàng Hóa</h5>
+
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered align-middle" id="itemsTable">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th style="width: 40%">Sản Phẩm</th>
+                                            <th style="width: 20%">Số Lượng</th>
+                                            <th style="width: 30%">Giá Nhập (VNĐ)</th>
+                                            <th style="width: 10%">Xóa</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="itemsBody">
+                                        <tr th:each="item, stat : *{chiTiets}" class="item-row">
+                                            <td>
+                                                <select class="form-select product-select"
+                                                    th:field="*{chiTiets[__${stat.index}__].maSP}" required>
+                                                    <option value="">-- Chọn sản phẩm --</option>
+                                                    <option th:each="sp : ${sanPhams}" th:value="${sp.maSP}"
+                                                        th:text="${sp.tenSP}"></option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input type="number" class="form-control"
+                                                    th:field="*{chiTiets[__${stat.index}__].soLuong}" min="1" required>
+                                            </td>
+                                            <td>
+                                                <input type="number" class="form-control"
+                                                    th:field="*{chiTiets[__${stat.index}__].giaNhap}" min="0" required>
+                                            </td>
+                                            <td class="text-center">
+                                                <button type="button"
+                                                    class="btn btn-outline-danger btn-sm remove-row"><i
+                                                        class="bi bi-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="mb-4">
+                                <button type="button" class="btn btn-outline-primary" id="addRowBtn">
+                                    <i class="bi bi-plus-circle me-2"></i>Thêm Dòng
+                                </button>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="/inventory" class="btn btn-light border">Hủy Bỏ</a>
+                                <button type="submit" class="btn btn-primary-custom px-4">
+                                    <i class="bi bi-check2-circle me-2"></i>Hoàn Tất & Nhập Kho
+                                </button>
+                            </div>
+                                </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        <footer th:replace="~{shared/layout :: footer}"></footer>
+    </div>
+
+    <template id="rowTemplate">
+        <tr class="item-row">
+            <td>
+                <select class="form-select product-select" name="chiTiets[INDEX].maSP" required>
+                    <option value="">-- Chọn sản phẩm --</option>
+                    <th:block th:each="sp : ${sanPhams}">
+                        <option th:value="${sp.maSP}" th:text="${sp.tenSP}"></option>
+                    </th:block>
+                </select>
+            </td>
+            <td>
+                <input type="number" class="form-control" name="chiTiets[INDEX].soLuong" min="1" required>
+            </td>
+            <td>
+                <input type="number" class="form-control" name="chiTiets[INDEX].giaNhap" min="0" required>
+            </td>
+            <td class="text-center">
+                <button type="button" class="btn btn-outline-danger btn-sm remove-row"><i
+                        class="bi bi-trash"></i></button>
+            </td>
+        </tr>
+    </template>
+
+    <div th:replace="~{shared/layout :: scripts}"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tableBody = document.getElementById('itemsBody');
+            const addBtn = document.getElementById('addRowBtn');
+            const rowTemplate = document.getElementById('rowTemplate');
+
+            addBtn.addEventListener('click', function () {
+                const rowCount = tableBody.querySelectorAll('tr').length;
+                const newRow = rowTemplate.content.cloneNode(true);
+                
+                const select = newRow.querySelector('select');
+                const inputs = newRow.querySelectorAll('input');
+                
+                select.name = `chiTiets[${rowCount}].maSP`;
+                inputs[0].name = `chiTiets[${rowCount}].soLuong`;
+                inputs[1].name = `chiTiets[${rowCount}].giaNhap`;
+                
+                tableBody.appendChild(newRow);
+            });
+
+            tableBody.addEventListener('click', function (e) {
+                if (e.target.closest('.remove-row')) {
+                    const row = e.target.closest('tr');
+                    if (tableBody.querySelectorAll('tr').length > 1) {
+                        row.remove();
+                        updateIndices();
+                    } else {
+                        alert('Phải có ít nhất 1 dòng!');
+                    }
+                }
+            });
+
+            function updateIndices() {
+                const rows = tableBody.querySelectorAll('tr');
+                rows.forEach((row, index) => {
+                    row.querySelector('select').name = `chiTiets[${index}].maSP`;
+                    row.querySelectorAll('input')[0].name = `chiTiets[${index}].soLuong`;
+                    row.querySelectorAll('input')[1].name = `chiTiets[${index}].giaNhap`;
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

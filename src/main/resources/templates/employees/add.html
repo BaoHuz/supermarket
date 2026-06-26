@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Thêm Nhân Viên')}"></head>
+
+<body class="d-flex">
+    <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+    <div class="main-content w-100">
+        <nav th:replace="~{shared/layout :: header('Thêm Nhân Viên')}"></nav>
+        <nav th:replace="~{shared/layout :: breadcrumb('Thêm Nhân Viên')}"></nav>
+        <div class="page-content fade-in">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-white py-3">
+                                <h4 class="mb-0 text-primary"><i class="bi bi-person-plus me-2"></i>Thêm Nhân Viên</h4>
+                            </div>
+                            <div class="card-body p-4">
+                                <form th:action="@{/employees/save}" th:object="${nv}" method="post">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Mã NV</label>
+                                        <input type="number" class="form-control" th:field="*{maNV}" placeholder="Để trống để tự tạo">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Tên NV</label>
+                                        <input type="text" class="form-control" th:field="*{tenNV}" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Tài khoản</label>
+                                        <input type="text" class="form-control" th:field="*{taiKhoan}">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Mật khẩu</label>
+                                        <input type="text" class="form-control" th:field="*{matKhau}">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Chức vụ</label>
+                                        <input type="text" class="form-control" th:field="*{chucVu}">
+                                    </div>
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="/employees" class="btn btn-light border">Hủy</a>
+                                        <button type="submit" class="btn btn-primary-custom px-4">
+                                            <i class="bi bi-save me-1"></i> Lưu
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer th:replace="~{shared/layout :: footer}"></footer>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Thêm Loại Sản Phẩm')}"></head>
+
+<body class="d-flex flex-column" style="min-height: 100vh; margin: 0;">
+    <div class="d-flex flex-grow-1">
+        <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+        <div class="main-content w-100 d-flex flex-column">
+            <nav th:replace="~{shared/layout :: header('Thêm Loại Sản Phẩm')}"></nav>
+            <nav th:replace="~{shared/layout :: breadcrumb('Thêm Loại Sản Phẩm')}"></nav>
+            <div class="page-content fade-in flex-grow-1">
+                <div class="container" style="max-width: 640px;">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-white py-3">
+                            <h4 class="mb-0 text-primary"><i class="bi bi-plus-circle me-2"></i>Thêm Loại</h4>
+                        </div>
+                        <div class="card-body">
+                            <form th:action="@{/categories/save}" method="post" th:object="${category}">
+                                <div class="mb-3">
+                                    <label class="form-label">Mã Loại (để trống sẽ tự tăng)</label>
+                                    <input type="number" class="form-control" th:field="*{maLoai}">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Tên Loại</label>
+                                    <input type="text" class="form-control" th:field="*{tenLoai}" required>
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <a href="/categories" class="btn btn-outline-secondary me-2">Hủy</a>
+                                    <button type="submit" class="btn btn-primary">Lưu</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer th:replace="~{shared/layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

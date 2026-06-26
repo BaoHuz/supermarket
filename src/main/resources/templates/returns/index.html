@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Trả Hàng')}"></head>
+
+<body class="d-flex flex-column" style="min-height: 100vh; margin: 0;">
+    <div class="d-flex flex-grow-1">
+        <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+        <div class="main-content w-100 d-flex flex-column">
+            <nav th:replace="~{shared/layout :: header('Trả Hàng')}"></nav>
+            <nav th:replace="~{shared/layout :: breadcrumb('Trả Hàng')}"></nav>
+            <div class="page-content fade-in flex-grow-1">
+                <div class="container-fluid">
+                    <div th:if="${message}" class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i><span th:text="${message}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${error}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    <div class="card shadow-lg">
+                        <div class="card-header d-flex justify-content-between align-items-center bg-white py-3">
+                            <h4 class="mb-0 text-primary"><i class="bi bi-arrow-counterclockwise me-2"></i>Quản Lý Phiếu Trả Hàng</h4>
+                            <a href="/returns/create" class="btn btn-primary-custom">
+                                <i class="bi bi-plus-lg me-1"></i> Thêm Mới
+                            </a>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="p-3 border-bottom bg-light">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control" id="returnsSearch" placeholder="Tìm kiếm phiếu trả hàng">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4">Mã PT</th>
+                                            <th>Ngày Trả</th>
+                                            <th>Mã Hóa Đơn</th>
+                                            <th>Nhân Viên</th>
+                                            <th>Lý Do</th>
+                                            <th class="text-end pe-4">Hoàn Tiền</th>
+                                            <th class="text-end pe-4">Thao Tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="r : ${returns}">
+                                            <td class="ps-4" th:text="${r.maPT}"></td>
+                                            <td th:text="${#temporals.format(r.ngayTra, 'dd/MM/yyyy HH:mm')}"></td>
+                                            <td th:text="${r.maHD}"></td>
+                                            <td th:text="${r.maNV}"></td>
+                                            <td th:text="${r.lyDoTra}"></td>
+                                            <td class="text-end pe-4" th:text="${#numbers.formatDecimal(r.soTienHoan, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                                            <td class="text-end pe-4">
+                                                <a th:href="@{/returns/edit/{id}(id=${r.maPT})}" class="btn btn-sm btn-outline-info me-1" title="Sửa">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a th:href="@{/returns/delete/{id}(id=${r.maPT})}" class="btn btn-sm btn-outline-danger" title="Xóa">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr th:if="${#lists.isEmpty(returns)}">
+                                            <td colspan="7" class="text-center text-muted">Chưa có dữ liệu</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center p-3 border-top">
+                                <div class="text-muted small">
+                                    Trang <span th:text="${currentPage + 1}"></span>/<span th:text="${totalPages > 0 ? totalPages : 1}"></span>
+                                </div>
+                                <nav th:with="pageCount=${totalPages > 0 ? totalPages : 1}">
+                                    <ul class="pagination pagination-sm mb-0">
+                                        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                                            <a class="page-link" th:href="@{/returns(page=${0}, size=${size})}">&lt;&lt;</a>
+                                        </li>
+                                        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                                            <a class="page-link" th:href="@{/returns(page=${currentPage - 1}, size=${size})}">&lt;</a>
+                                        </li>
+                                        <li class="page-item" th:each="i : ${#numbers.sequence(0, pageCount - 1)}" th:classappend="${i == currentPage} ? 'active'">
+                                            <a class="page-link" th:text="${i + 1}" th:href="@{/returns(page=${i}, size=${size})}"></a>
+                                        </li>
+                                        <li class="page-item" th:classappend="${currentPage + 1 >= pageCount} ? 'disabled'">
+                                            <a class="page-link" th:href="@{/returns(page=${currentPage + 1}, size=${size})}">&gt;</a>
+                                        </li>
+                                        <li class="page-item" th:classappend="${currentPage + 1 >= pageCount} ? 'disabled'">
+                                            <a class="page-link" th:href="@{/returns(page=${pageCount - 1}, size=${size})}">&gt;&gt;</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer th:replace="~{shared/layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+    <script>
+        (function(){
+            const input = document.getElementById('returnsSearch');
+            if(!input) return;
+            input.addEventListener('input', function(){
+                const q = this.value.toLowerCase();
+                document.querySelectorAll('table tbody tr').forEach(function(tr){
+                    const text = tr.innerText.toLowerCase();
+                    tr.style.display = text.includes(q) ? '' : 'none';
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

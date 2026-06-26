@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Đăng Ký')}"></head>
+
+<body class="d-flex flex-column" style="min-height:100vh; margin:0;">
+    <div class="d-flex flex-grow-1">
+        <aside th:replace="~{shared/layout :: sidebar(null)}"></aside>
+        <div class="main-content w-100 d-flex flex-column">
+            <nav th:replace="~{shared/layout :: header('Đăng Ký')}"></nav>
+            <div class="page-content flex-grow-1 d-flex align-items-center justify-content-center">
+                <div class="card p-4" style="width:420px;">
+                    <h4 class="mb-3">Đăng Ký Nhân Viên</h4>
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+                    <form id="registerForm" th:action="@{/register}" method="post" th:object="${nv}">
+                        <div class="mb-3">
+                            <label class="form-label">Tên nhân viên</label>
+                            <input type="text" class="form-control" th:field="*{tenNV}" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tài khoản</label>
+                            <input type="text" class="form-control" th:field="*{taiKhoan}" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mật khẩu</label>
+                            <input id="password" type="password" class="form-control" th:field="*{matKhau}"
+                                minlength="6" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Xác nhận mật khẩu</label>
+                            <input id="passwordConfirm" type="password" class="form-control" minlength="6" required />
+                            <div id="pwMismatch" class="invalid-feedback" style="display:none;">Mật khẩu không khớp.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Chức vụ</label>
+                            <input type="text" class="form-control" th:field="*{chucVu}" />
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a th:href="@{/login}">Đã có tài khoản?</a>
+                            <button id="submitBtn" class="btn btn-primary" type="submit">Đăng ký</button>
+                        </div>
+                    </form>
+                    <script>
+                        (function () {
+                            const form = document.getElementById('registerForm');
+                            const pw = document.getElementById('password');
+                            const pwc = document.getElementById('passwordConfirm');
+                            const pwMismatch = document.getElementById('pwMismatch');
+                            const submitBtn = document.getElementById('submitBtn');
+
+                            function validatePasswords() {
+                                if (!pw || !pwc) return true;
+                                if (pw.value !== pwc.value) {
+                                    pw.classList.add('is-invalid');
+                                    pwc.classList.add('is-invalid');
+                                    pwMismatch.style.display = 'block';
+                                    return false;
+                                } else {
+                                    pw.classList.remove('is-invalid');
+                                    pwc.classList.remove('is-invalid');
+                                    pwMismatch.style.display = 'none';
+                                    return true;
+                                }
+                            }
+
+                            form.addEventListener('submit', function (e) {
+                                if (!validatePasswords()) {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                }
+                            });
+
+                            pwc.addEventListener('input', validatePasswords);
+                        })();
+                    </script>
+                </div>
+            </div>
+            <footer th:replace="~{shared/layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

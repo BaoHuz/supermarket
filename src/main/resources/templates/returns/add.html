@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Thêm Phiếu Trả Hàng')}"></head>
+
+<body class="d-flex flex-column" style="min-height: 100vh; margin: 0;">
+    <div class="d-flex flex-grow-1">
+        <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+        <div class="main-content w-100 d-flex flex-column">
+            <nav th:replace="~{shared/layout :: header('Thêm Phiếu Trả Hàng')}"></nav>
+            <nav th:replace="~{shared/layout :: breadcrumb('Thêm Phiếu Trả Hàng')}"></nav>
+            <div class="page-content fade-in flex-grow-1">
+                <div class="container" style="max-width: 720px;">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-white py-3">
+                            <h4 class="mb-0 text-primary"><i class="bi bi-plus-circle me-2"></i>Thêm Phiếu Trả</h4>
+                        </div>
+                        <div class="card-body">
+                            <form th:action="@{/returns/save}" method="post" th:object="${phieuTra}">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Mã Phiếu</label>
+                                        <input type="number" class="form-control" th:field="*{maPT}" placeholder="Để trống sẽ tự tăng">
+                                        <div class="form-text">Bỏ trống để hệ thống tự tạo mã.</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Mã Hóa Đơn</label>
+                                        <input type="number" class="form-control" th:field="*{maHD}" placeholder="Nhập mã hóa đơn" required autofocus>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Mã Nhân Viên</label>
+                                        <input type="number" class="form-control" th:field="*{maNV}" placeholder="Nhập mã nhân viên" required>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label">Lý Do Trả</label>
+                                        <input type="text" class="form-control" th:field="*{lyDoTra}" placeholder="Nhập lý do" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Ngày Trả</label>
+                                        <input type="datetime-local" class="form-control" th:field="*{ngayTra}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Số Tiền Hoàn</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" th:field="*{soTienHoan}" min="0" step="1000" placeholder="0" required>
+                                            <span class="input-group-text">đ</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-end mt-3">
+                                    <a href="/returns" class="btn btn-light border me-2">Hủy</a>
+                                    <button type="submit" class="btn btn-primary">Lưu</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer th:replace="~{shared/layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

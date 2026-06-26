@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Chi Tiết Sản Phẩm')}">
+</head>
+
+<body class="d-flex">
+    <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+    <div class="main-content w-100">
+        <nav th:replace="~{shared/layout :: header('Chi Tiết Sản Phẩm')}"></nav>
+        <div class="page-content fade-in">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-white py-3">
+                                <h4 class="mb-0 text-primary">
+                                    <i class="bi bi-info-circle me-2"></i>Chi Tiết Sản Phẩm
+                                </h4>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="text-center mb-4">
+                                    <div th:if="${sanPham.hinhAnh != null}">
+                                        <img th:src="@{'/' + ${sanPham.hinhAnh}}" class="img-fluid rounded shadow-sm"
+                                            style="max-height: 200px;">
+                                    </div>
+                                    <div th:unless="${sanPham.hinhAnh != null}"
+                                        class="bg-light rounded p-4 d-inline-block">
+                                        <i class="bi bi-image fs-1 text-muted"></i>
+                                        <p class="mb-0 text-muted">Không có hình ảnh</p>
+                                    </div>
+                                </div>
+
+                                <table class="table table-bordered">
+                                    <tbody>
+                                        <tr>
+                                            <th class="table-light w-25">Mã Sản Phẩm</th>
+                                            <td th:text="${sanPham.maSP}"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="table-light">Tên Sản Phẩm</th>
+                                            <td th:text="${sanPham.tenSP}" class="fw-bold"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="table-light">Loại Sản Phẩm</th>
+                                            <td
+                                                th:text="${sanPham.loaiSanPham != null ? sanPham.loaiSanPham.tenLoai : sanPham.maLoai}">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="table-light">Giá Vốn</th>
+                                            <td
+                                                th:text="${#numbers.formatDecimal(sanPham.giaVon, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="table-light">Giá Bán</th>
+                                            <td class="text-success fw-bold"
+                                                th:text="${#numbers.formatDecimal(sanPham.giaBan, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="table-light">Tồn Kho</th>
+                                            <td>
+                                                <span
+                                                    th:classappend="${sanPham.tonKho > 0 ? 'badge bg-info text-dark' : 'badge bg-danger'}"
+                                                    th:text="${sanPham.tonKho}"></span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="d-flex justify-content-end gap-2 mt-4">
+                                    <a href="/products" class="btn btn-light border">Quay Lại</a>
+                                    <a th:href="@{/products/edit/{id}(id=${sanPham.maSP})}"
+                                        class="btn btn-warning text-white">
+                                        <i class="bi bi-pencil me-1"></i> Chỉnh Sửa
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer th:replace="~{shared/layout :: footer}"></footer>
+        </div>
+        <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

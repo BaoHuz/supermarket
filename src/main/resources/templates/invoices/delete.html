@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Xóa Hóa Đơn')}"></head>
+
+<body class="d-flex flex-column" style="min-height: 100vh; margin: 0;">
+    <div class="d-flex flex-grow-1">
+        <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+        <div class="main-content w-100 d-flex flex-column">
+            <nav th:replace="~{shared/layout :: header('Xóa Hóa Đơn')}"></nav>
+            <nav th:replace="~{shared/layout :: breadcrumb('Xóa Hóa Đơn')}"></nav>
+            <div class="page-content fade-in flex-grow-1">
+                <div class="container" style="max-width: 640px;">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-white py-3">
+                            <h4 class="mb-0 text-danger"><i class="bi bi-trash me-2"></i>Xác nhận xóa</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Không hỗ trợ xóa hóa đơn. Vui lòng đối soát qua POS hoặc admin.</p>
+                            <form th:action="@{/invoices/delete/{id}(id=${invoice.maHD})}" method="post">
+                                <div class="d-flex justify-content-end">
+                                    <a href="/invoices" class="btn btn-outline-secondary me-2">Quay lại</a>
+                                    <button type="submit" class="btn btn-danger">Xác nhận</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer th:replace="~{shared/layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Xóa Sản Phẩm')}">
+</head>
+
+<body class="d-flex flex-column" style="min-height: 100vh; margin: 0;">
+    <div class="d-flex flex-grow-1">
+        <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+        <div class="main-content w-100 d-flex flex-column">
+            <nav th:replace="~{shared/layout :: header('Xóa Sản Phẩm')}"></nav>
+            <nav th:replace="~{shared/layout :: breadcrumb('Xóa Sản Phẩm')}"></nav>
+            <div class="page-content fade-in flex-grow-1">
+                <div class="container" style="max-width: 640px;">
+                    <div class="card shadow-lg border-danger">
+                        <div class="card-header bg-danger text-white py-3">
+                            <h4 class="mb-0">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>Xác Nhận Xóa
+                            </h4>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h5 class="mb-3">Bạn có chắc chắn muốn xóa sản phẩm này?</h5>
+
+                            <div class="alert alert-light border mb-4">
+                                <strong class="d-block mb-1 text-muted">Sản phẩm:</strong>
+                                <span class="fs-5 fw-bold" th:text="${sanPham.tenSP}"></span>
+                                <div class="text-muted small mt-1" th:text="'Mã SP: ' + ${sanPham.maSP}"></div>
+                            </div>
+
+                            <p class="text-danger small mb-4">Hành động này không thể hoàn tác và có thể ảnh hưởng đến lịch sử hóa đơn nếu có.</p>
+
+                            <form th:action="@{/products/delete/{id}(id=${sanPham.maSP})}" method="post">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="/products" class="btn btn-light border px-4">Hủy Bỏ</a>
+                                    <button type="submit" class="btn btn-danger px-4">
+                                        <i class="bi bi-trash-fill me-1"></i> Xóa Ngay
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer th:replace="~{shared/layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

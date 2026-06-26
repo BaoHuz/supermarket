@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Xóa Loại Sản Phẩm')}"></head>
+
+<body class="d-flex flex-column" style="min-height: 100vh; margin: 0;">
+    <div class="d-flex flex-grow-1">
+        <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+        <div class="main-content w-100 d-flex flex-column">
+            <nav th:replace="~{shared/layout :: header('Xóa Loại Sản Phẩm')}"></nav>
+            <nav th:replace="~{shared/layout :: breadcrumb('Xóa Loại Sản Phẩm')}"></nav>
+            <div class="page-content fade-in flex-grow-1">
+                <div class="container" style="max-width: 640px;">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-white py-3">
+                            <h4 class="mb-0 text-danger"><i class="bi bi-trash me-2"></i>Xác nhận xóa</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Bạn có chắc chắn muốn xóa loại: <strong th:text="${category.tenLoai}"></strong> (Mã <span th:text="${category.maLoai}"></span>)?</p>
+                            <form th:action="@{/categories/delete/{id}(id=${category.maLoai})}" method="post">
+                                <div class="d-flex justify-content-end">
+                                    <a href="/categories" class="btn btn-outline-secondary me-2">Hủy</a>
+                                    <button type="submit" class="btn btn-danger">Xóa</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer th:replace="~{shared/layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

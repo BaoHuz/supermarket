@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Thêm Khách Hàng')}"></head>
+
+<body class="d-flex">
+    <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+    <div class="main-content w-100">
+        <nav th:replace="~{shared/layout :: header('Thêm Khách Hàng')}"></nav>
+        <nav th:replace="~{shared/layout :: breadcrumb('Thêm Khách Hàng')}"></nav>
+        <div class="page-content fade-in">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-white py-3">
+                                <h4 class="mb-0 text-primary"><i class="bi bi-person-plus me-2"></i>Thêm Khách Hàng</h4>
+                            </div>
+                            <div class="card-body p-4">
+                                <form th:action="@{/customers/save}" th:object="${kh}" method="post">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Mã KH</label>
+                                        <input type="number" class="form-control" th:field="*{maKH}"
+                                            placeholder="Để trống để tự tạo">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Tên Khách</label>
+                                        <input type="text" class="form-control" th:field="*{tenKH}" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">SĐT</label>
+                                        <input type="text" class="form-control" th:field="*{sdt}">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Điểm Tích Lũy</label>
+                                        <input type="number" class="form-control" th:field="*{diemTichLuy}" min="0">
+                                    </div>
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="/customers" class="btn btn-light border">Hủy</a>
+                                        <button type="submit" class="btn btn-primary-custom px-4">
+                                            <i class="bi bi-save me-1"></i> Lưu
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer th:replace="~{shared/layout :: footer}"></footer>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>

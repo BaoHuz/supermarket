@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{shared/layout :: head('Chi Tiết Phiếu Nhập')}">
+</head>
+
+<body class="d-flex">
+        <aside th:replace="~{shared/layout :: sidebar(${activePage})}"></aside>
+    <div class="main-content w-100">
+        <nav th:replace="~{shared/layout :: header('Chi Tiết Phiếu Nhập')}"></nav>
+        <nav th:replace="~{shared/layout :: breadcrumb('Chi Tiết Phiếu Nhập')}"></nav>
+        <div class="page-content fade-in">
+            <div class="container-fluid">
+        <div th:if="${error}" class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-white py-3">
+                        <h4 class="mb-0 text-primary">
+                            <i class="bi bi-card-list me-2"></i>Chi Tiết Phiếu Nhập #<span
+                                th:text="${phieuNhap.maPN}"></span>
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h6 class="text-muted">Thông Tin Phiếu:</h6>
+                                <p class="mb-1"><strong>Mã Số:</strong> <span th:text="${phieuNhap.maPN}"></span></p>
+                                <p class="mb-1"><strong>Ngày Nhập:</strong> <span
+                                        th:text="${#temporals.format(phieuNhap.ngayNhap, 'dd/MM/yyyy HH:mm')}"></span>
+                                </p>
+                                <p class="mb-1"><strong>Nhân Viên:</strong> <span th:text="${phieuNhap.maNV}"></span>
+                                </p>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <h6 class="text-muted">Nhà Cung Cấp:</h6>
+                                <p class="fs-5 fw-bold text-dark" th:text="${phieuNhap.nhaCungCap}"></p>
+                                <p class="fs-4 text-success fw-bold">
+                                    Tổng: <span
+                                        th:text="${#numbers.formatDecimal(phieuNhap.tongTienNhap, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3 border-bottom pb-2">Danh Sách Hàng Hóa</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>STT</th>
+                                        <th>Mã SP</th>
+                                        <th>Tên Sản Phẩm</th>
+                                        <th>Số Lượng</th>
+                                        <th class="text-end">Giá Nhập</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="item, state : ${chiTiets}">
+                                        <td class="text-center" th:text="${state.count}"></td>
+                                        <td th:text="${item.maSP}"></td>
+                                        <td
+                                            th:text="${item.sanPham != null ? item.sanPham.tenSP : 'Mã SP ' + item.maSP}">
+                                        </td>
+                                        <td class="text-center fw-bold" th:text="${item.soLuongNhap}"></td>
+                                        <td class="text-end"
+                                            th:text="${#numbers.formatDecimal(item.giaNhap, 0, 'COMMA', 0, 'POINT')} + ' đ'">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a href="/inventory" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-1"></i> Quay Lại
+                            </a>
+                            <a href="#" class="btn btn-outline-primary" onclick="window.print()">
+                                <i class="bi bi-printer me-1"></i> In Phiếu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        <footer th:replace="~{shared/layout :: footer}"></footer>
+    </div>
+    <div th:replace="~{shared/layout :: scripts}"></div>
+</body>
+
+</html>
